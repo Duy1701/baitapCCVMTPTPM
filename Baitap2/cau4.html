@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Get Link Attributes</title>
+</head>
+<body>
+
+<p>
+    <a id="somelink"
+       type="text/html"
+       hreflang="en-us"
+       rel="nofollow"
+       target="_self"
+       href="http://www.w3resource.com/">
+       Google Website
+    </a>
+</p>
+
+<button onclick="getAttributes()">Click here to get attributes value</button>
+
+<script>
+    function getAttributes() {
+        var link = document.getElementById("somelink");
+
+        var href = link.getAttribute("href");
+        var hreflang = link.getAttribute("hreflang");
+        var rel = link.getAttribute("rel");
+        var target = link.getAttribute("target");
+
+        alert(
+            "href: " + href + "\n" +
+            "hreflang: " + hreflang + "\n" +
+            "rel: " + rel + "\n" +
+            "target: " + target
+        );
+    }
+</script>
+
+</body>
+</html>

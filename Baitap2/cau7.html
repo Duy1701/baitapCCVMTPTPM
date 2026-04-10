@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Create table dynamically</title>
+    <style>
+        body {
+            margin: 30px;
+        }
+        table, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<table id="myTable"></table>
+
+<form>
+    <input type="button" onclick="createTable(3, 5)" value="Create the table">
+</form>
+
+<script>
+    function createTable(rows, cols) {
+        var table = document.getElementById("myTable");
+        table.innerHTML = ""; // xóa bảng cũ nếu có
+
+        for (var i = 0; i < rows; i++) {
+            var row = table.insertRow();
+
+            for (var j = 0; j < cols; j++) {
+                var cell = row.insertCell();
+                cell.innerHTML = "Row " + (i + 1) + " Col " + (j + 1);
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

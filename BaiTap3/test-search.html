@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Chức Năng Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-case {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 4px;
+        }
+        .test-case h3 {
+            margin: 0 0 10px 0;
+            color: #2196F3;
+        }
+        .result {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 3px;
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+        }
+        .result.fail {
+            background: #ffebee;
+            border-color: #f44336;
+            color: #c62828;
+        }
+        .result.pass {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            background: #fafafa;
+        }
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Chức Năng Search Sinh Viên</h1>
+    <div id="test-results"></div>
+
+    <script>
+        // Dữ liệu test
+        let students = [
+            { id: 'SV001', name: 'Nguyễn Văn A', class: 'IT01' },
+            { id: 'SV002', name: 'Trần Thị B', class: 'IT02' },
+            { id: 'SV003', name: 'Lê Văn Minh', class: 'IT01' },
+            { id: 'SV004', name: 'Phạm Thị Hà', class: 'KT01' },
+            { id: 'SV005', name: 'Hoàng Văn Nam', class: 'IT02' }
+        ];
+
+        // Hàm filter search (copy từ app.js)
+        function searchStudents(keyword) {
+            keyword = keyword.toLowerCase();
+            return students.filter(s => 
+                s.name.toLowerCase().includes(keyword) || 
+                s.id.toLowerCase().includes(keyword) ||
+                s.class.toLowerCase().includes(keyword)
+            );
+        }
+
+        // Test cases
+        const testCases = [
+            {
+                name: 'Test 1: Tìm theo tên (tiếng Việt có dấu)',
+                keyword: 'Nguyễn',
+                expected: 1,
+                description: 'Tìm sinh viên có tên "Nguyễn Văn A"'
+            },
+            {
+                name: 'Test 2: Tìm theo MSSV',
+                keyword: 'SV003',
+                expected: 1,
+                description: 'Tìm sinh viên có MSSV "SV003"'
+            },
+            {
+                name: 'Test 3: Tìm theo lớp',
+                keyword: 'IT01',
+                expected: 2,
+                description: 'Tìm 2 sinh viên lớp IT01 (SV001, SV003)'
+            },
+            {
+                name: 'Test 4: Tìm không phân biệt hoa thường',
+                keyword: 'it02',
+                expected: 2,
+                description: 'Tìm lớp "it02" (lowercase) nhưng trả về sinh viên IT02'
+            },
+            {
+                name: 'Test 5: Tìm với danh sách rỗng',
+                keyword: 'XYZ999',
+                expected: 0,
+                description: 'Tìm keyword không tồn tại, kết quả rỗng'
+            }
+        ];
+
+        // Chạy tests
+        function runTests() {
+            let passCount = 0;
+            const resultsHTML = testCases.map((test, index) => {
+                const result = searchStudents(test.keyword);
+                const passed = result.length === test.expected;
+                if (passed) passCount++;
+
+                let studentsTable = '';
+                if (result.length > 0) {
+                    studentsTable = `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>MSSV</th>
+                                    <th>Họ Tên</th>
+                                    <th>Lớp</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${result.map(s => `
+                                    <tr>
+                                        <td>${s.id}</td>
+                                        <td>${s.name}</td>
+                                        <td>${s.class}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                }
+
+                return `
+                    <div class="test-case">
+                        <h3>${test.name}</h3>
+                        <p><strong>Mô tả:</strong> ${test.description}</p>
+                        <p><strong>Keyword tìm kiếm:</strong> "${test.keyword}"</p>
+                        <p><strong>Kết quả mong đợi:</strong> ${test.expected} sinh viên</p>
+                        <p><strong>Kết quả thực tế:</strong> ${result.length} sinh viên</p>
+                        <div class="result ${passed ? 'pass' : 'fail'}">
+                            <strong>${passed ? '✓ PASS' : '✗ FAIL'}</strong>
+                        </div>
+                        ${studentsTable}
+                    </div>
+                `;
+            }).join('');
+
+            const summaryHTML = `
+                <div class="test-case" style="border-left-color: #ff9800; background: #fff3e0;">
+                    <h3>📊 Kết Quả Tổng Hợp</h3>
+                    <p><strong>Tổng số test:</strong> ${testCases.length}</p>
+                    <p><strong>Passed:</strong> ${passCount}/${testCases.length}</p>
+                    <p><strong>Failed:</strong> ${testCases.length - passCount}/${testCases.length}</p>
+                    <p><strong>Tỷ lệ thành công:</strong> ${(passCount / testCases.length * 100).toFixed(1)}%</p>
+                </div>
+            `;
+
+            return summaryHTML + resultsHTML;
+        }
+
+        document.getElementById('test-results').innerHTML = runTests();
+    </script>
+</body>
+</html>

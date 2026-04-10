@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CI/CD Pipeline Demo - GitLab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 CI/CD Pipeline Demo</h1>
+      <p class="subtitle">Continuous Integration & Continuous Deployment với GitLab</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>📦 What is CI/CD?</h2>
+        <p><strong>CI (Continuous Integration)</strong>: Tự động build & test mỗi khi push code</p>
+        <p><strong>CD (Continuous Deployment)</strong>: Tự động deploy nếu CI pass</p>
+      </section>
+
+      <section class="card">
+        <h2>✅ Pipeline Status</h2>
+        <p id="pipeline-info">Checking pipeline status...</p>
+      </section>
+
+      <section class="card">
+        <h2>📝 Deployment Info</h2>
+        <p><strong>Deploy Time:</strong> <span id="deploy-time"></span></p>
+        <p><strong>Page Loaded:</strong> <span id="page-time"></span></p>
+      </section>
+
+      <section class="card">
+        <h2>🔧 Pipeline Stages</h2>
+        <ul>
+          <li>✓ Build: Compile project</li>
+          <li>✓ Test: Verify files</li>
+          <li>✓ Deploy: Push to GitLab Pages</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Deployed successfully via GitLab CI/CD | 
+          <span id="timestamp"></span>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

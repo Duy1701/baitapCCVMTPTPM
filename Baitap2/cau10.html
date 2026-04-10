@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Window size</title>
+</head>
+<body>
+
+<h3>Window size:</h3>
+<p id="size"></p>
+
+<script>
+    function displayWindowSize() {
+        var width = window.innerWidth;
+        var height = window.innerHeight;
+
+        document.getElementById("size").innerHTML =
+            "Width: " + width + "px<br>Height: " + height + "px";
+    }
+
+    // hiển thị ngay khi load trang
+    displayWindowSize();
+
+    // cập nhật khi resize cửa sổ
+    window.onresize = displayWindowSize;
+</script>
+
+</body>
+</html>
